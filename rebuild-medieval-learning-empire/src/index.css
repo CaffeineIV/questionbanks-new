@@ -1,0 +1,136 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #14171d;
+  --text: #eef0f4;
+  --muted: #8b92a1;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+html,
+body,
+#root {
+  min-height: 100%;
+}
+body {
+  margin: 0;
+  background: radial-gradient(1200px 600px at 20% -10%, #1f2530 0, transparent 60%), var(--bg);
+  color: var(--text);
+  font-family: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+button {
+  font-family: inherit;
+  cursor: pointer;
+  color: inherit;
+}
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #3a404c transparent;
+}
+
+/* chunky 3D buttons — same language as the Caffeine web-app */
+.chunky {
+  --c: #ff8a5b;
+  --e: #c9501f;
+  background: var(--c);
+  color: #1b1209;
+  border: 0;
+  border-radius: 14px;
+  box-shadow: 0 5px 0 var(--e);
+  font-weight: 800;
+  transition: transform 0.12s var(--ease), box-shadow 0.12s var(--ease), filter 0.2s;
+  position: relative;
+  user-select: none;
+}
+.chunky:hover {
+  filter: brightness(1.08);
+  transform: translateY(-2px);
+  box-shadow: 0 7px 0 var(--e);
+}
+.chunky:active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 var(--e);
+}
+.chunky:disabled {
+  filter: grayscale(0.7) brightness(0.55);
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: 0 5px 0 var(--e);
+}
+.chunky-dark {
+  --c: #2b303a;
+  --e: #14171d;
+  color: var(--text);
+}
+.chunky-dark:hover {
+  filter: brightness(1.2);
+}
+.chunky-teal {
+  --c: #1fa89a;
+  --e: #0f6b62;
+  color: #06201d;
+}
+.chunky-violet {
+  --c: #8d70f5;
+  --e: #4b30b8;
+  color: #12082e;
+}
+.chunky-gold {
+  --c: #f2b632;
+  --e: #a8740a;
+  color: #231703;
+}
+
+/* striped progress bar */
+.bar {
+  position: relative;
+  height: 9px;
+  border-radius: 99px;
+  overflow: hidden;
+  background: repeating-linear-gradient(-55deg, #272b34 0 6px, #1d2027 6px 12px);
+}
+.bar > i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: 99px;
+  background: var(--fill, #ff8a5b);
+  transition: width 0.8s cubic-bezier(0.3, 1.4, 0.5, 1);
+  overflow: hidden;
+}
+.bar > i::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 20%, rgba(255, 255, 255, 0.45) 50%, transparent 80%);
+  transform: translateX(-100%);
+  animation: sheen 2.8s var(--ease) infinite;
+}
+@keyframes sheen {
+  0%,
+  30% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* ───── light-weight entrance animations (replace framer-motion; compositor-only properties) ───── */
+@keyframes enter-down { from { opacity: 0; transform: translateY(-14px); } to { opacity: 1; transform: none; } }
+@keyframes enter-up { from { opacity: 0; transform: translateY(22px) scale(0.985); } to { opacity: 1; transform: none; } }
+@keyframes enter-left { from { opacity: 0; transform: translateX(-22px); } to { opacity: 1; transform: none; } }
+@keyframes enter-right { from { opacity: 0; transform: translateX(22px); } to { opacity: 1; transform: none; } }
+@keyframes pop-in { 0% { opacity: 0; transform: scale(0.4) rotate(-20deg); } 70% { transform: scale(1.12) rotate(3deg); } 100% { opacity: 1; transform: none; } }
+.enter-down { animation: enter-down 0.55s var(--ease) both; }
+.enter-up { animation: enter-up 0.7s var(--ease) both; }
+.enter-left { animation: enter-left 0.45s var(--ease) both; }
+.enter-right { animation: enter-right 0.45s var(--ease) both; }
+.pop-in { animation: pop-in 0.5s var(--ease) both; }
+.chip-hover { transition: transform 0.2s var(--ease); }
+.chip-hover:hover { transform: translateY(-2px); }
+.realm-btn { transition: transform 0.2s var(--ease), background 0.3s, border-color 0.3s; }
+.realm-btn:hover { transform: translateX(3px); }
+.realm-btn:active { transform: scale(0.98); }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
